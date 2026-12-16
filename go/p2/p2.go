@@ -8,49 +8,34 @@ import (
 	"time"
 )
 
-// 12 red cubes, 13 green cubes, and 14 blue cubes
-
-var LIMITS = map[string]int{
-	"red":   12,
-	"green": 13,
-	"blue":  14,
-}
-
 func algorithm() {
 	data, _ := os.ReadFile("p2.txt")
 	str_data := string(data)
-	var possible_games []int
+	var pows []int
 	for game := range strings.SplitSeq(str_data, "\n") {
-		// getting game ID
-		splits := strings.Split(game, ":")
-		game_id, _ := strconv.Atoi(strings.Split(splits[0], " ")[1])
-		// getting reveals
-		reveals := strings.Split(splits[1], ";")
-		valid := true
+		reveals := strings.Split(strings.Split(game, ":")[1], ";")
+		max_counts := map[string]int{
+			"red":   0,
+			"blue":  0,
+			"green": 0,
+		}
 		for _, r := range reveals {
-			x := strings.Split(strings.Trim(strings.ReplaceAll(r, ",", ""), " "), " ")
-			for i := 0; i < len(x); i += 2 {
-				n, _ := strconv.Atoi(x[i])
-				color := x[i+1]
-				l, exists := LIMITS[color]
-				if exists {
-					if l < n {
-						valid = false
-						break
-					}
-				}
-			}
-			if !valid {
-				break
+			parts := strings.Fields(strings.ReplaceAll(r, ",", ""))
+			for i := 0; i < len(parts); i += 2 {
+				n, _ := strconv.Atoi(parts[i])
+				color := parts[i+1]
+				max_counts[color] = max(max_counts[color], n)
 			}
 		}
-		if valid {
-			possible_games = append(possible_games, game_id)
+		power := 1
+		for _, e := range max_counts {
+			power *= e
 		}
+		pows = append(pows, power)
 	}
 	sum := 0
-	for _, id := range possible_games {
-		sum += id
+	for _, p := range pows {
+		sum += p
 	}
 	fmt.Printf("Result: %d\n", sum)
 }
