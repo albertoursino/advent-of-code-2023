@@ -21,7 +21,7 @@ var NUMBERS = map[string]int{
 }
 
 func algorithm() {
-	data, _ := os.ReadFile("../inputs/p1.txt")
+	data, _ := os.ReadFile("p1.txt")
 	str_data := string(data)
 	var result int
 	for b := range strings.SplitSeq(str_data, "\n") {
