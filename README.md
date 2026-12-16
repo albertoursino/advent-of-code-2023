@@ -1,1 +1,24 @@
-# advent-of-code-2023
+# Advent of Code 2023
+
+![Advent of Code illustration](image.png)
+
+Solutions only of the second parts (if solved). 
+
+## Run
+
+1. Put input files under `inputs/` calling them `pN.txt` where `N` is the number of the problem.
+
+2. Run the current solution from the `go` directory:
+
+    ```sh
+    cd go
+    go run pN.go
+    ```
+
+## Performance
+
+These times are only of the second part.
+
+| Day | Problem | Go |
+| :---: | :--- | :--- |
+| 1 | [Trebuchet?!](https://adventofcode.com/2023/day/1) | 1.061 ms
