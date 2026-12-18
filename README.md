@@ -23,3 +23,4 @@ These times are only of the second part.
 | :---: | :--- | :--- |
 | 1 | [Trebuchet?!](https://adventofcode.com/2023/day/1) | 1.061 ms
 | 2 | [Cube Conundrum](https://adventofcode.com/2023/day/2) | 287.471 µs
+| 3 | [Gear Ratios](https://adventofcode.com/2023/day/3) | 4.354437ms

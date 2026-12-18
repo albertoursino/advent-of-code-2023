@@ -13,39 +13,39 @@ type Point struct {
 }
 
 // Return the number if the there's a symbol in the neighborhood, otherwise 0
-func check_num(n int, start_p, end_p Point, grid map[Point]string, width, height int) int {
+func check_num(n int, start_p, end_p Point, grid map[Point]string, width, height int) any {
 	row_idx := start_p.i
 	if start_p.j > 0 { // check to the left
-		left_value := grid[Point{row_idx, start_p.j - 1}]
-		if left_value != "." {
-			return n
+		left_point := Point{row_idx, start_p.j - 1}
+		if grid[left_point] == "*" {
+			return left_point
 		}
 	}
 	if end_p.j < width-1 { // check to the right
-		right_value := grid[Point{row_idx, end_p.j + 1}]
-		if right_value != "." {
-			return n
+		right_point := Point{row_idx, end_p.j + 1}
+		if grid[right_point] == "*" {
+			return right_point
 		}
 	}
 	k_min := max(0, start_p.j-1)
 	k_max := min(width-1, end_p.j+1)
 	if row_idx != 0 { // check above numbers
 		for k := k_min; k <= k_max; k++ {
-			up_value := grid[Point{row_idx - 1, k}]
-			if up_value != "." {
-				return n
+			up_point := Point{row_idx - 1, k}
+			if grid[up_point] == "*" {
+				return up_point
 			}
 		}
 	}
 	if row_idx != height-1 { // check below numbers
 		for k := k_min; k <= k_max; k++ {
-			below_value := grid[Point{row_idx + 1, k}]
-			if below_value != "." {
-				return n
+			below_point := Point{row_idx + 1, k}
+			if grid[below_point] == "*" {
+				return below_point
 			}
 		}
 	}
-	return 0
+	return -1
 }
 
 func algorithm() {
@@ -64,7 +64,8 @@ func algorithm() {
 		}
 		height++
 	}
-	sum := 0
+
+	gears := make(map[Point][]int)
 	for i := range height {
 		num_to_eval := ""
 		start_idx := -1
@@ -80,7 +81,11 @@ func algorithm() {
 				if num_to_eval != "" {
 					end_idx = j - 1
 					n, _ := strconv.Atoi(num_to_eval)
-					sum += check_num(n, Point{i, start_idx}, Point{i, end_idx}, grid, width, height)
+					switch gear := check_num(n, Point{i, start_idx}, Point{i, end_idx}, grid, width, height).(type) {
+					case Point:
+						ns := gears[gear]
+						gears[gear] = append(ns, n)
+					}
 					start_idx = -1
 					end_idx = -1
 					num_to_eval = ""
@@ -89,11 +94,25 @@ func algorithm() {
 			if j == width-1 && num_to_eval != "" { // numbers that end at the right edge
 				end_idx = j
 				n, _ := strconv.Atoi(num_to_eval)
-				sum += check_num(n, Point{i, start_idx}, Point{i, end_idx}, grid, width, height)
+				switch gear := check_num(n, Point{i, start_idx}, Point{i, end_idx}, grid, width, height).(type) {
+				case Point:
+					ns := gears[gear]
+					gears[gear] = append(ns, n)
+				}
 			}
 		}
 	}
 
+	sum := 0
+	for _, v := range gears {
+		gear_ratio := 1
+		if len(v) == 2 {
+			for _, e := range v {
+				gear_ratio *= e
+			}
+			sum += gear_ratio
+		}
+	}
 	fmt.Printf("Result: %d\n", sum)
 }
 
