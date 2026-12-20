@@ -21,6 +21,7 @@ These times are only of the second part.
 
 | Day | Problem | Go |
 | :---: | :--- | :--- |
-| 1 | [Trebuchet?!](https://adventofcode.com/2023/day/1) | 1.061 ms
-| 2 | [Cube Conundrum](https://adventofcode.com/2023/day/2) | 287.471 µs
-| 3 | [Gear Ratios](https://adventofcode.com/2023/day/3) | 4.354437ms
+| 1 | [Trebuchet?!](https://adventofcode.com/2023/day/1) | 1.06 ms
+| 2 | [Cube Conundrum](https://adventofcode.com/2023/day/2) | 287.47 µs
+| 3 | [Gear Ratios](https://adventofcode.com/2023/day/3) | 4.35 ms
+| 4 | [Scratchcards](https://adventofcode.com/2023/day/4) | 261.30 ms
