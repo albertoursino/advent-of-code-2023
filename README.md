@@ -25,3 +25,4 @@ These times are only of the second part.
 | 2 | [Cube Conundrum](https://adventofcode.com/2023/day/2) | 287.47 µs
 | 3 | [Gear Ratios](https://adventofcode.com/2023/day/3) | 4.35 ms
 | 4 | [Scratchcards](https://adventofcode.com/2023/day/4) | 261.30 ms
+| 5 | [If You Give A Seed A Fertilizer](https://adventofcode.com/2023/day/5) | 2 minutes and 35.35 s
