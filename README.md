@@ -26,4 +26,5 @@ These times are only of the second part.
 | 3 | [Gear Ratios](https://adventofcode.com/2023/day/3) | 4.35 ms
 | 4 | [Scratchcards](https://adventofcode.com/2023/day/4) | 261.30 ms
 | 5 | [If You Give A Seed A Fertilizer](https://adventofcode.com/2023/day/5) | 2 minutes and 35.35 s
-| 6 | [Wait For It](https://adventofcode.com/2023/day/6) | 131.352 µs
+| 6 | [Wait For It](https://adventofcode.com/2023/day/6) | 131.35 µs
+| 7 | [Camel Cards](https://adventofcode.com/2023/day/7) | 1.15 ms
