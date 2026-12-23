@@ -201,6 +201,5 @@ func algorithm() {
 func main() {
 	start := time.Now()
 	algorithm()
-	// fmt.Println(is_three_of_a_kind("3JKJ4"))
 	fmt.Println(time.Since(start))
 }
