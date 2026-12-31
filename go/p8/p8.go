@@ -7,16 +7,6 @@ import (
 	"time"
 )
 
-func next_node(node string, istr rune, nodes map[string][2]string, channel chan string) {
-	var nn string
-	if istr == 'L' {
-		nn = nodes[node][0]
-	} else {
-		nn = nodes[node][1]
-	}
-	channel <- nn
-}
-
 func algorithm() {
 	data, _ := os.ReadFile("p8.txt")
 	str_data := string(data)
@@ -35,35 +25,35 @@ func algorithm() {
 		}
 	}
 
-	steps := 0
-	end := false
-	for !end {
-		for _, i := range instructions {
-			next_nodes := make([]chan string, len(starting_nodes))
-			for e := range starting_nodes {
-				next_nodes[e] = make(chan string)
-			}
-			steps++
-			fmt.Printf("\rSteps: %d", steps)
-			for k, sn := range starting_nodes {
-				go next_node(sn, i, nodes, next_nodes[k])
-			}
+	periods := []int{}
 
-			for j, e := range next_nodes {
-				starting_nodes[j] = <-e
-			}
+	var nn string
+	for _, sn := range starting_nodes {
+		actual_node := sn
+		steps := 0
+		found := false
+		for !found {
+			for _, i := range instructions {
+				steps++
+				if i == 'L' {
+					nn = nodes[actual_node][0]
+				} else {
+					nn = nodes[actual_node][1]
+				}
 
-			end = true
-			for _, e := range starting_nodes {
-				if e[2] != 'Z' {
-					end = false
+				if nn[2] == 'Z' {
+					periods = append(periods, steps)
+					found = true
 					break
 				}
+
+				actual_node = nn
 			}
 		}
 	}
-	fmt.Printf("\rSteps: %d", steps)
-	fmt.Println()
+
+	fmt.Println(periods)
+	// Calculate the Least Common Multiple with the numbers inside periods
 }
 
 func main() {
