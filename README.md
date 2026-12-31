@@ -29,3 +29,4 @@ These times are only of the second part.
 | 6 | [Wait For It](https://adventofcode.com/2023/day/6) | 131.35 µs
 | 7 | [Camel Cards](https://adventofcode.com/2023/day/7) | 1.14 ms
 | 8 | [Haunted Wasteland](https://adventofcode.com/2023/day/8) | 2.32 ms
+| 9 | [Mirage Maintenance](https://adventofcode.com/2023/day/9) | 1.00 ms
