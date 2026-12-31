@@ -7,6 +7,16 @@ import (
 	"time"
 )
 
+func next_node(node string, istr rune, nodes map[string][2]string, channel chan string) {
+	var nn string
+	if istr == 'L' {
+		nn = nodes[node][0]
+	} else {
+		nn = nodes[node][1]
+	}
+	channel <- nn
+}
+
 func algorithm() {
 	data, _ := os.ReadFile("p8.txt")
 	str_data := string(data)
@@ -29,28 +39,31 @@ func algorithm() {
 	end := false
 	for !end {
 		for _, i := range instructions {
-			next_nodes := []string{}
+			next_nodes := make([]chan string, len(starting_nodes))
+			for e := range starting_nodes {
+				next_nodes[e] = make(chan string)
+			}
 			steps++
 			fmt.Printf("\rSteps: %d", steps)
-			count := 0
-			for _, sn := range starting_nodes {
-				if i == 'L' {
-					next_nodes = append(next_nodes, nodes[sn][0])
-				} else {
-					next_nodes = append(next_nodes, nodes[sn][1])
-				}
-				if next_nodes[len(next_nodes)-1][2] == 'Z' {
-					count++
-				}
+			for k, sn := range starting_nodes {
+				go next_node(sn, i, nodes, next_nodes[k])
 			}
-			if count == len(starting_nodes) {
-				fmt.Println(steps)
-				end = true
-			} else {
-				starting_nodes = next_nodes
+
+			for j, e := range next_nodes {
+				starting_nodes[j] = <-e
+			}
+
+			end = true
+			for _, e := range starting_nodes {
+				if e[2] != 'Z' {
+					end = false
+					break
+				}
 			}
 		}
 	}
+	fmt.Printf("\rSteps: %d", steps)
+	fmt.Println()
 }
 
 func main() {
